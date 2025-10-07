@@ -7,7 +7,7 @@ session = get_active_session()
 
 def main():
     # Write directly to the app
-    st.title(f":speech_balloon: Addy's GPT")
+    st.title(f":speech_balloon: AI Assistant")
 
     show_source_code()
     config_options()
