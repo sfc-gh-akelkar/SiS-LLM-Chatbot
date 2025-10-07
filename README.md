@@ -6,6 +6,10 @@ A simple, elegant AI chatbot application built with Streamlit and powered by Sno
 ![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?style=flat&logo=snowflake&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 
+## ⚠️ Disclaimer
+
+**This is not official Snowflake content.** This project is provided as-is for educational and demonstration purposes. Use at your own risk. The author and contributors are not responsible for any issues, costs, or damages that may arise from using this application. Please review Snowflake's terms of service and Cortex AI usage terms before deploying.
+
 ## Features
 
 - 🤖 **Multiple AI Models**: Access 15+ language models including Claude, GPT-4, Llama 3, Mistral, and more
@@ -159,109 +163,9 @@ Customize the AI behavior in `init_messages()`:
 }
 ```
 
-## Cost Considerations
-
-- **Warehouse**: Charges based on warehouse size and runtime
-  - XSMALL: ~$2/hour
-  - Recommended: Enable auto-suspend (60 seconds)
-  
-- **Cortex AI**: Charged per token (varies by model)
-  - Smaller models (Mistral-7b, Llama3-8b): Lower cost
-  - Larger models (Claude-4, GPT-4.1): Higher cost
-
-### Cost Optimization Tips
-
-1. Use smaller warehouses (XSMALL) for light usage
-2. Enable auto-suspend with short timeout (60 seconds)
-3. Select cost-effective models for routine tasks
-4. Monitor usage in Snowflake's Account Usage views
-
-## Troubleshooting
-
-### Model Not Available Error
-
-**Problem**: "This model may not be available in your region"
-
-**Solution**:
-```sql
--- Check model availability
-USE ROLE ACCOUNTADMIN;
-SHOW PARAMETERS LIKE 'CORTEX_MODELS_ALLOWLIST' IN ACCOUNT;
-
--- Allow all models
-ALTER ACCOUNT SET CORTEX_MODELS_ALLOWLIST = 'All';
-```
-
-### Permission Denied
-
-**Problem**: Cannot access the app
-
-**Solution**:
-1. Verify you have USAGE on database, schema, warehouse, and app
-2. Check your current role in Snowsight (top right)
-3. Contact app owner to grant access
-
-### Formatting Issues
-
-**Problem**: Responses not displaying markdown properly
-
-**Solution**: The app uses `st.chat_message(role).write(content)` which automatically handles markdown. If issues persist, check that responses are plain strings without extra encoding.
-
-## Security
-
-- ✅ **No external API calls**: All processing happens within Snowflake
-- ✅ **Role-based access control**: Uses Snowflake's RBAC
-- ✅ **Data governance**: Subject to your Snowflake data policies
-- ✅ **Audit logs**: All usage tracked in Snowflake audit logs
-
-## Limitations
-
-- Conversation history is session-based (not persistent)
-- No file upload support
-- No image generation capabilities
-- Model availability varies by Snowflake region
-- Context window limits vary by model
-
-## Roadmap
-
-- [ ] Add conversation history persistence
-- [ ] Support for conversation export
-- [ ] Temperature and max tokens controls
-- [ ] Multi-language support
-- [ ] Conversation branching
-- [ ] Integration with Snowflake data
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-This project is provided as-is for use with Snowflake Cortex AI. Please review Snowflake's terms of service and Cortex AI usage terms.
-
 ## Resources
 
 - [Snowflake Cortex AI Documentation](https://docs.snowflake.com/en/user-guide/snowflake-cortex/)
 - [Streamlit in Snowflake Guide](https://docs.snowflake.com/en/developer-guide/streamlit/)
 - [Streamlit Documentation](https://docs.streamlit.io/)
-
-## Support
-
-For issues related to:
-- **This app**: Open an issue on GitHub
-- **Snowflake Cortex**: Contact Snowflake Support
-- **Model availability**: Check Snowflake's Cortex documentation
-
-## Acknowledgments
-
-Built with:
-- [Snowflake Cortex AI](https://www.snowflake.com/en/data-cloud/cortex/) - AI/ML capabilities
-- [Streamlit](https://streamlit.io/) - Web framework
-- [Snowflake](https://www.snowflake.com/) - Data platform
-
----
-
-**Made with ❄️ by [Your Name]**
-
-*Last updated: October 2025*
 
